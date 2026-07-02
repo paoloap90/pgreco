@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ORIENTA — Multi-manifesto</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --ink:#101018;
+  --panel:#1B1B27;
+  --panel-2:#22222F;
+  --violet:#7C5CFC;
+  --yellow:#FFD23F;
+  --pink:#FF4D8D;
+  --green:#3DDC97;
+  --text:#EDEDF4;
+  --text-dim:#9797A8;
+  --line:#2C2C3A;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--ink);
+  font-family:'Inter',sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 12px;
+}
+.phone{
+  width:100%;max-width:400px;height:100dvh;max-height:844px;
+  background:linear-gradient(180deg,#15151F 0%, #101018 100%);
+  border-radius:36px;border:1px solid var(--line);overflow:hidden;
+  display:flex;flex-direction:column;position:relative;
+  box-shadow:0 30px 80px -20px rgba(124,92,252,0.25);
+}
+.head{padding:18px 20px 14px;border-bottom:1px solid var(--line);flex-shrink:0;}
+.head-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.06em;display:flex;align-items:center;gap:6px;}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--violet);}
+.frag-count{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;color:var(--yellow);}
+.sub{font-size:11px;color:var(--text-dim);}
+
+.screen{flex:1;overflow-y:auto;position:relative;}
+.screen::-webkit-scrollbar{width:0;}
+
+/* HOME / MAPPA MANIFESTI */
+.home{padding:22px 18px;}
+.home-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;margin:0 0 6px;}
+.home-sub{font-size:13px;color:var(--text-dim);line-height:1.5;margin:0 0 22px;}
+
+.poster{
+  display:flex;align-items:center;gap:14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:14px;margin-bottom:12px;cursor:pointer;transition:border-color .15s;
+}
+.poster:active{transform:scale(0.98);}
+.poster.done{border-color:var(--green);}
+.poster-icon{
+  width:48px;height:48px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  background:var(--panel-2);
+}
+.poster.done .poster-icon{background:rgba(61,220,151,0.15);}
+.poster-text{flex:1;}
+.poster-text b{display:block;font-size:14px;margin-bottom:2px;}
+.poster-text span{font-size:11.5px;color:var(--text-dim);}
+.poster-status{font-size:11px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+.poster-status.locked{color:var(--text-dim);}
+.poster-status.done{color:var(--green);}
+
+.frag-track{height:5px;background:var(--panel-2);border-radius:4px;overflow:hidden;margin-bottom:22px;}
+.frag-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--pink));border-radius:4px;transition:width .5s cubic-bezier(.65,0,.35,1);}
+
+.reveal-btn{
+  width:100%;padding:16px;border-radius:14px;border:none;
+  background:linear-gradient(90deg,var(--yellow),var(--pink));
+  color:#15151F;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;
+  cursor:pointer;margin-top:6px;
+  animation:pulse 1.8s infinite ease-in-out;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,0.4);}50%{box-shadow:0 0 0 10px rgba(255,210,63,0);}}
+.reveal-btn:disabled{
+  background:var(--panel-2);color:var(--text-dim);cursor:not-allowed;animation:none;
+}
+
+/* SWIPE SESSION */
+.swipe-wrap{padding:20px 18px;display:flex;flex-direction:column;height:100%;}
+.swipe-header{margin-bottom:16px;}
+.swipe-header b{font-family:'Space Grotesk',sans-serif;font-size:15px;}
+.swipe-dots{display:flex;gap:6px;margin-top:10px;}
+.swipe-dots .d{width:26px;height:4px;border-radius:4px;background:var(--panel-2);}
+.swipe-dots .d.on{background:var(--violet);}
+
+.card-stage{
+  flex:1;position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:280px;
+}
+.swipe-card{
+  position:absolute;width:88%;background:var(--panel);border:1px solid var(--line);
+  border-radius:22px;padding:26px 20px;text-align:center;
+  cursor:grab;touch-action:none;
+}
+.swipe-card .scenario{font-size:15.5px;line-height:1.5;font-weight:500;margin-bottom:0;}
+.tag-label{
+  position:absolute;top:16px;padding:5px 12px;border-radius:8px;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;
+  letter-spacing:0.05em;opacity:0;pointer-events:none;
+}
+.tag-label.no{left:16px;border:2px solid var(--pink);color:var(--pink);transform:rotate(-8deg);}
+.tag-label.si{right:16px;border:2px solid var(--green);color:var(--green);transform:rotate(8deg);}
+
+.swipe-hint{display:flex;justify-content:space-between;padding:0 8px;margin-top:14px;font-size:11px;color:var(--text-dim);}
+.opt-buttons{display:flex;gap:10px;margin-top:16px;}
+.opt-btn{
+  flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel-2);color:var(--text);font-size:12.5px;font-weight:500;
+  cursor:pointer;text-align:center;line-height:1.3;
+}
+.opt-btn.no-b{border-color:rgba(255,77,141,0.3);}
+.opt-btn.si-b{border-color:rgba(61,220,151,0.3);}
+
+/* MINI RISULTATO FRAMMENTO */
+.frag-result{padding:40px 24px;text-align:center;}
+.frag-badge{
+  width:72px;height:72px;margin:0 auto 16px;border-radius:20px;
+  background:linear-gradient(145deg,var(--green),var(--violet));
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+}
+.frag-result h3{font-family:'Space Grotesk',sans-serif;font-size:17px;margin:0 0 6px;}
+.frag-result p{font-size:13px;color:var(--text-dim);margin:0 0 26px;line-height:1.5;}
+.cta{
+  width:100%;padding:15px;border-radius:14px;border:none;
+  background:var(--violet);color:#fff;font-family:'Space Grotesk',sans-serif;
+  font-weight:700;font-size:14.5px;cursor:pointer;
+}
+
+/* SCHEDA FINALE */
+.final{padding:30px 22px;text-align:center;}
+.final-badge{
+  width:92px;height:92px;margin:0 auto 16px;border-radius:26px;
+  background:linear-gradient(145deg,var(--yellow),var(--pink));
+  display:flex;align-items:center;justify-content:center;font-size:40px;
+  box-shadow:0 14px 34px -10px rgba(255,77,141,0.5);
+}
+.final h2{font-family:'Space Grotesk',sans-serif;font-size:21px;margin:0 0 4px;}
+.final .role{font-size:12px;color:var(--yellow);letter-spacing:0.08em;text-transform:uppercase;font-weight:700;margin-bottom:24px;}
+.stat-row{margin-bottom:14px;text-align:left;}
+.stat-row .lbl{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;}
+.stat-row .lbl b{font-family:'Space Grotesk',sans-serif;}
+.stat-track{height:8px;background:var(--panel-2);border-radius:4px;overflow:hidden;}
+.stat-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--violet),var(--pink));}
+.gadget-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:16px;text-align:left;display:flex;align-items:center;gap:12px;
+  margin:24px 0 18px;
+}
+.gadget-icon{width:44px;height:44px;border-radius:12px;background:var(--panel-2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.gadget-text b{display:block;font-size:13.5px;margin-bottom:2px;}
+.gadget-text span{font-size:12px;color:var(--text-dim);}
+.code-note{font-size:11px;color:var(--text-dim);margin-top:12px;}
+.code-note b{color:var(--text);}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="head">
+    <div class="head-top">
+      <div class="brand"><span class="dot"></span>ORIENTA</div>
+      <div class="frag-count" id="fragCount">0/3 frammenti</div>
+    </div>
+    <div class="sub" id="headSub">Scansiona i manifesti per completare la tua scheda</div>
+  </div>
+  <div class="screen" id="screen"></div>
+</div>
+
+<script>
+const COURSES = {
+  meccatronica: {
+    nome:"Meccatronica",
+    icon:"🔧",
+    location:"Manifesto — Sede ITS Taranto",
+    scenari:[
+      {q:"Il macchinario si ferma a metà turno.", no:{t:"Provo a capirlo da solo", stat:"problem"}, si:{t:"Chiamo subito il tecnico", stat:"squadra"}},
+      {q:"Devi tarare un pezzo al millimetro.", no:{t:"Ricontrollo tre volte", stat:"precisione"}, si:{t:"Vado a intuito, poi aggiusto", stat:"problem"}},
+      {q:"Un collega sbaglia una misura.", no:{t:"Rifaccio io per sicurezza", stat:"precisione"}, si:{t:"Lo aiuto a rifare insieme", stat:"squadra"}}
+    ]
+  },
+  elettronica: {
+    nome:"Elettronica e Automazione",
+    icon:"⚡",
+    location:"Manifesto — Campus Digitale",
+    scenari:[
+      {q:"Un circuito non risponde come previsto.", no:{t:"Testo componente per componente", stat:"precisione"}, si:{t:"Provo una soluzione creativa", stat:"problem"}},
+      {q:"Manca un pezzo del team a scadenza vicina.", no:{t:"Ottimizzo solo il mio lavoro", stat:"precisione"}, si:{t:"Mi organizzo per coprire io", stat:"squadra"}},
+      {q:"Nuovo software da imparare in fretta.", no:{t:"Seguo il manuale passo passo", stat:"precisione"}, si:{t:"Sperimento smanettando", stat:"problem"}}
+    ]
+  },
+  logistica: {
+    nome:"Logistica e Mobilità",
+    icon:"🚚",
+    location:"Manifesto — Porto / Stazione",
+    scenari:[
+      {q:"Un carico è in ritardo.", no:{t:"Coordino il team insieme", stat:"squadra"}, si:{t:"Ricalcolo subito un piano B", stat:"problem"}},
+      {q:"Devi ottimizzare un percorso.", no:{t:"Analizzo i dati con calma", stat:"precisione"}, si:{t:"Provo strade diverse sul campo", stat:"problem"}},
+      {q:"Un cliente è scontento della consegna.", no:{t:"Passo il caso a chi è più esperto", stat:"precisione"}, si:{t:"Gestisco io la comunicazione", stat:"squadra"}}
+    ]
+  }
+};
+
+let state = {
+  collected: {}, // key: courseKey -> true
+  stats: {precisione:0, problem:0, squadra:0}
+};
+
+const screen = document.getElementById('screen');
+const fragCount = document.getElementById('fragCount');
+const headSub = document.getElementById('headSub');
+
+function renderHome(){
+  const keys = Object.keys(COURSES);
+  const doneN = keys.filter(k=>state.collected[k]).length;
+  fragCount.textContent = doneN + "/3 frammenti";
+  headSub.textContent = doneN < 3 ? "Scansiona i manifesti per completare la tua scheda" : "Scheda completa — puoi sbloccare il risultato";
+
+  let html = `<div class="home">
+    <div class="home-title">La tua caccia ai frammenti</div>
+    <p class="home-sub">Ogni manifesto in città nasconde un pezzo del tuo profilo. Scansiona (qui: tocca) i corsi per costruire la tua scheda personaggio completa.</p>
+    <div class="frag-track"><div class="frag-fill" style="width:${(doneN/3)*100}%"></div></div>`;
+
+  keys.forEach(k=>{
+    const c = COURSES[k];
+    const done = !!state.collected[k];
+    html += `<div class="poster ${done?'done':''}" onclick="${done?'':`enterSwipe('${k}')`}">
+      <div class="poster-icon">${done?'✅':c.icon}</div>
+      <div class="poster-text">
+        <b>${c.nome}</b>
+        <span>${c.location}</span>
+      </div>
+      <div class="poster-status ${done?'done':'locked'}">${done?'Raccolto':'Tocca per scansionare'}</div>
+    </div>`;
+  });
+
+  html += `<button class="reveal-btn" id="revealBtn" ${doneN<3?'disabled':''} onclick="showFinal()">
+    ${doneN<3?'Completa tutti i frammenti':'Sblocca la scheda completa →'}
+  </button></div>`;
+
+  screen.innerHTML = html;
+}
+
+function enterSwipe(courseKey){
+  const c = COURSES[courseKey];
+  let idx = 0;
+  const localStats = {precisione:0, problem:0, squadra:0};
+
+  function renderSwipeScreen(){
+    const s = c.scenari[idx];
+    screen.innerHTML = `<div class="swipe-wrap">
+      <div class="swipe-header">
+        <b>${c.icon} ${c.nome}</b>
+        <div class="swipe-dots">
+          ${c.scenari.map((_,i)=>`<div class="d ${i<=idx?'on':''}"></div>`).join('')}
+        </div>
+      </div>
+      <div class="card-stage">
+        <div class="tag-label no" id="tagNo">NO</div>
+        <div class="tag-label si" id="tagSi">SÌ</div>
+        <div class="swipe-card" id="swCard">
+          <div class="scenario">${s.q}</div>
+        </div>
+      </div>
+      <div class="swipe-hint"><span>← ${s.no.t}</span><span>${s.si.t} →</span></div>
+      <div class="opt-buttons">
+        <button class="opt-btn no-b" onclick="pickOpt('no')">${s.no.t}</button>
+        <button class="opt-btn si-b" onclick="pickOpt('si')">${s.si.t}</button>
+      </div>
+    </div>`;
+    attachDrag();
+  }
+
+  window.pickOpt = function(dir){
+    const s = c.scenari[idx];
+    const chosen = dir==='no' ? s.no : s.si;
+    localStats[chosen.stat]++;
+    idx++;
+    if(idx < c.scenari.length){
+      renderSwipeScreen();
+    } else {
+      Object.keys(localStats).forEach(k=> state.stats[k]+=localStats[k]);
+      state.collected[courseKey] = true;
+      renderFragResult(c);
+    }
+  };
+
+  function attachDrag(){
+    const card = document.getElementById('swCard');
+    const tagNo = document.getElementById('tagNo');
+    const tagSi = document.getElementById('tagSi');
+    let startX=0, dx=0, dragging=false;
+
+    function down(e){
+      dragging=true; startX = (e.touches?e.touches[0].clientX:e.clientX);
+      card.style.transition='none';
+    }
+    function move(e){
+      if(!dragging) return;
+      const x = (e.touches?e.touches[0].clientX:e.clientX);
+      dx = x - startX;
+      card.style.transform = `translateX(${dx}px) rotate(${dx/18}deg)`;
+      tagNo.style.opacity = dx < -20 ? Math.min(1,-dx/80) : 0;
+      tagSi.style.opacity = dx > 20 ? Math.min(1,dx/80) : 0;
+    }
+    function up(){
+      if(!dragging) return;
+      dragging=false;
+      card.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';
+      if(dx > 90){ card.style.transform=`translateX(600px) rotate(25deg)`; setTimeout(()=>pickOpt('si'),200); }
+      else if(dx < -90){ card.style.transform=`translateX(-600px) rotate(-25deg)`; setTimeout(()=>pickOpt('no'),200); }
+      else { card.style.transform='translateX(0) rotate(0)'; tagNo.style.opacity=0; tagSi.style.opacity=0; }
+      dx=0;
+    }
+    card.addEventListener('mousedown', down);
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+    card.addEventListener('touchstart', down, {passive:true});
+    card.addEventListener('touchmove', move, {passive:true});
+    card.addEventListener('touchend', up);
+  }
+
+  renderSwipeScreen();
+}
+
+function renderFragResult(c){
+  screen.innerHTML = `<div class="frag-result">
+    <div class="frag-badge">${c.icon}</div>
+    <h3>Frammento raccolto</h3>
+    <p>Hai aggiunto il profilo <b>${c.nome}</b> alla tua scheda personaggio.</p>
+    <button class="cta" onclick="renderHome()">Torna alla mappa</button>
+  </div>`;
+}
+
+function showFinal(){
+  const s = state.stats;
+  const max = Math.max(1, s.precisione+s.problem+s.squadra);
+  const pct = k => Math.round((s[k]/max)*100);
+  const dominant = Object.keys(s).reduce((a,b)=> s[a]>=s[b]?a:b);
+  const roleMap = {
+    precisione:"Il Metodico", problem:"Il Risolutore", squadra:"Il Connettore"
+  };
+  const code = "ORT-"+Math.random().toString(36).substring(2,7).toUpperCase();
+
+  screen.innerHTML = `<div class="final">
+    <div class="final-badge">🏆</div>
+    <h2>${roleMap[dominant]}</h2>
+    <div class="role">Scheda Personaggio Completa</div>
+
+    <div class="stat-row">
+      <div class="lbl"><span>Precisione</span><b>${pct('precisione')}%</b></div>
+      <div class="stat-track"><div class="stat-fill" style="width:${pct('precisione')}%"></div></div>
+    </div>
+    <div class="stat-row">
+      <div class="lbl"><span>Problem Solving</span><b>${pct('problem')}%</b></div>
+      <div class="stat-track"><div class="stat-fill" style="width:${pct('problem')}%"></div></div>
+    </div>
+    <div class="stat-row">
+      <div class="lbl"><span>Lavoro di Squadra</span><b>${pct('squadra')}%</b></div>
+      <div class="stat-track"><div class="stat-fill" style="width:${pct('squadra')}%"></div></div>
+    </div>
+
+    <div class="gadget-card">
+      <div class="gadget-icon">🎁</div>
+      <div class="gadget-text">
+        <b>Kit completo ITS Academy</b>
+        <span>Sbloccato raccogliendo tutti i frammenti</span>
+      </div>
+    </div>
+    <button class="cta" onclick="alert('→ Reindirizzamento candidatura, corso consigliato in base al profilo dominante')">Vedi il corso più affine a te →</button>
+    <div class="code-note">Codice gadget: <b>${code}</b> — valido 14 giorni</div>
+  </div>`;
+}
+
+renderHome();
+</script>
+
+</body>
+</html>
